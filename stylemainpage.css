@@ -295,11 +295,10 @@ header p {
 .vidscontainer video {
     display: block;
     width: 100%;
-    max-width: 300px;
-    aspect-ratio: 9 / 16;   /* match your video: 16 / 9 for landscape, 1 / 1 for square */
-    height: auto;
-    object-fit: cover;      /* or "contain" if you don't want cropping */
-    border-radius: 15px;
+    height: auto;          /* keeps the video's own shape, no stretching */
+    max-height: 80vh;      /* stops tall vertical videos from running off screen */
+    object-fit: contain;
+    border-radius: 20px;
     background: #000;
 }
 
@@ -350,8 +349,9 @@ header p {
     display: block;
     width: 100%;
     max-width: 300px;
-    height: auto;           /* keeps the video's own shape */
-    object-fit: contain;    /* never crops your edits */
+    aspect-ratio: 9 / 16;   /* match your video: 16 / 9 for landscape, 1 / 1 for square */
+    height: auto;
+    object-fit: cover;      /* or "contain" if you don't want cropping */
     border-radius: 15px;
     background: #000;
 }
@@ -546,3 +546,294 @@ header p {
     margin: 5px 0;
     font-size: 14px;
 }
+
+/*services section*/
+
+.svc-section {
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    padding: 0 30px;
+    /* same scroll-in effect as .styles-container */
+    animation: popOut-2 ease-in-out;
+    animation-timeline: view();
+    animation-range: entry 0%;
+}
+
+/* Title (matches .vids-title) */
+.svc-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.svc-title p {
+    font-family: 'coolvetica', sans-serif;
+    font-size: 50px;
+    color: #fff;
+}
+
+.svc-title .svc-subdes {
+    font-family: 'coolvetica', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #b8b7b7;
+}
+
+/* Grid */
+.svc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Card (same glass look as .hero) */
+.svc-card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.svc-card:hover {
+    border-color: #265df5;
+    background: rgba(38, 93, 245, 0.1);
+}
+
+.svc-tag {
+    font-family: monospace;
+    font-size: 16px;
+    color: #265df5;
+    margin-bottom: 14px;
+}
+
+/* .svc-card h3 beats your global "h3 { font-size: 50px }" rules */
+.svc-card h3 {
+    font-family: 'EuropaBold', Arial, sans-serif;
+    font-size: 26px;
+    line-height: 1.2;
+    color: #dbdbdb;
+    top: auto;
+    vertical-align: baseline;
+    margin-bottom: 14px;
+}
+
+.svc-card p {
+    font-family: 'helvetica', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #b8b7b7;
+    margin-bottom: 20px;
+}
+
+.svc-card ul {
+    list-style: none;
+    padding: 0;
+    margin-top: auto;           /* keeps the lists lined up across cards */
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.svc-card li {
+    font-family: 'helvetica', Arial, sans-serif;
+    font-size: 14px;
+    color: #dbdbdb;
+    padding: 5px 0 5px 18px;
+    position: relative;
+}
+
+.svc-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #265df5;
+}
+
+/* Button (same as .cta-button3) */
+.svc-cta {
+    text-align: center;
+    padding-top: 60px;
+}
+
+.svc-cta-button {
+    display: inline-block;
+    padding: 15px 30px;
+    letter-spacing: 1px;
+    font-family: 'helvetica', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #104cff, #ff758c);
+    background-size: 200% 200%;
+    border-radius: 50px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.svc-cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(255, 117, 140, 0.5);
+    background-position: right center;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .svc-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .svc-section {
+        padding: 0 16px;
+    }
+    .svc-title p {
+        font-size: 36px;
+    }
+    .svc-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .svc-card {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svc-section {
+        animation: none;
+    }
+    .svc-card,
+    .svc-cta-button {
+        transition: none;
+    }
+}
+/*services section*/
+
+
+/* brands ive work with */
+.brd-section {
+    --brd-speed: 30s;        /* lower = faster, higher = slower */
+    --brd-logo-w: 160px;     /* logo box width */
+    --brd-logo-h: 80px;      /* logo box height */
+    --brd-space: 60px;       /* space between logos */
+
+    padding: 60px 0;
+    margin-bottom: 100px;
+}
+
+/* Title (matches your .vids-title) */
+.brd-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.brd-title p {
+    font-family: 'coolvetica', sans-serif;
+    font-size: 50px;
+    color: #fff;
+}
+
+/* Window the logos slide through, with soft faded edges */
+.brd-slider {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* The moving strip. max-width:none is needed because your
+   stylemainpage.css sets "* { max-width: 100% }", which would
+   squash the strip to the screen width. */
+.brd-track {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    animation: brd-slide var(--brd-speed) linear infinite;
+}
+
+.brd-slider:hover .brd-track {
+    animation-play-state: paused;   /* pauses while the mouse is over it */
+}
+
+.brd-group {
+    display: flex;
+    flex-shrink: 0;
+    max-width: none;
+}
+
+.brd-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: none;
+    margin-right: var(--brd-space);
+}
+
+/* Logo box. The dashed slot shows while an image is missing,
+   so you can see where each logo will go. */
+.brd-item img {
+    display: block;
+    width: var(--brd-logo-w);
+    height: var(--brd-logo-h);
+    max-width: none;
+    object-fit: contain;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #b8b7b7;                 /* alt text color while placeholder */
+    font-family: 'helvetica', Arial, sans-serif;
+    font-size: 13px;
+    text-align: center;
+    line-height: var(--brd-logo-h);
+    overflow: hidden;
+    opacity: 0.7;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.brd-item img:hover {
+    opacity: 1;
+}
+
+/* Slides left to right: the strip starts shifted left by one full
+   group and moves back to 0, then repeats with no visible jump. */
+@keyframes brd-slide {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+}
+
+@media (max-width: 600px) {
+    .brd-section {
+        --brd-logo-w: 120px;
+        --brd-logo-h: 60px;
+        --brd-space: 36px;
+    }
+    .brd-title p {
+        font-size: 32px;
+        padding: 0 16px;
+    }
+}
+
+/* Respect "reduce motion": show a static, scrollable row instead */
+@media (prefers-reduced-motion: reduce) {
+    .brd-slider {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .brd-track {
+        animation: none;
+    }
+}
+
+/* brands ive work with */
