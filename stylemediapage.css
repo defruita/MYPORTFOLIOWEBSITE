@@ -337,3 +337,116 @@
         gap: 10px;
     }
 }
+
+/* SERVICEMEDIASECTION */
+
+@media (max-width: 768px) {
+
+    .svc-section {
+        padding: 0 16px;
+        margin-bottom: 60px;
+    }
+
+    /* Title (same size as your .vids-title p on phones) */
+    .svc-title {
+        margin-bottom: 30px;
+    }
+
+    .svc-title p {
+        font-family: 'coolvetica', sans-serif;
+        font-size: 28px;
+        text-transform: uppercase;
+        color: #fff;
+    }
+
+    .svc-title .svc-subdes {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    /* One card per row so the text stays easy to read */
+    .svc-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .svc-card {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .svc-tag {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    /* Set explicitly so your global "h3 { font-size: 30px }" rule
+       in stylemediapage.css can't change it */
+    .svc-card h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .svc-card p {
+        font-size: 15px;
+        line-height: 1.55;
+        margin-bottom: 16px;
+    }
+
+    .svc-card ul {
+        padding-top: 14px;
+    }
+
+    .svc-card li {
+        font-size: 14px;
+    }
+
+    /* Button matches your phone .cta-button3 (80% wide) */
+    .svc-cta {
+        padding-top: 36px;
+    }
+
+    .svc-cta-button {
+        width: 80%;
+        font-size: 16px;
+        padding: 12px 20px;
+        text-align: center;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+
+    .svc-title p {
+        font-size: 24px;
+    }
+
+    .svc-card {
+        padding: 18px;
+    }
+
+    .svc-card h3 {
+        font-size: 20px;
+    }
+
+    .svc-card p,
+    .svc-card li {
+        font-size: 14px;
+    }
+}
+
+/* Touch screens have no hover, so skip the hover highlight there */
+@media (hover: none) {
+    .svc-card:hover {
+        border-color: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .svc-cta-button:hover {
+        transform: none;
+        box-shadow: none;
+        background-position: left center;
+    }
+}
+
+/* SERVICEMEDIASECTION */
